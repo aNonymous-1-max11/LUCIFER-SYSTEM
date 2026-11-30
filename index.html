@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYSTEM OPERATED BY LUCIFER</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; }
+  body { margin:0; padding:48px 20px; overflow-x:hidden; background:#060814; color:#e8ecff;
+    font-family:"Space Grotesk",system-ui,sans-serif; display:flex; flex-direction:column; gap:64px; }
+  #langit { position:fixed; inset:0; width:100%; height:100%; z-index:-1;
+    background:radial-gradient(ellipse at 80% 15%,#3a2a8055,transparent 55%),radial-gradient(ellipse at 10% 80%,#0e5a7a55,transparent 55%),#060814; }
+  .galeri { width:100%; text-align:center; }
+  .galeri h2 { font-size:2.4rem; font-weight:600; margin:0 0 40px; }
+  figure { position:relative; width:42%; max-width:240px; padding:6px 6px 10px; background:#ffffff0d; border:1px solid #8fd8ff40; border-radius:14px; }
+  figure:nth-of-type(odd) { margin:0 auto -16px -8px; }
+  figure:nth-of-type(even) { margin:0 -8px -16px auto; }
+  figure:last-of-type { margin-bottom:0; }
+  figure img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:9px; background:#141a35; }
+  figcaption { padding-top:8px; font-size:.9rem; color:#a9b4dd; }
+  main { width:100%; max-width:420px; margin:auto; padding:28px 22px; text-align:center;
+    background:#ffffff0a; border:1px solid #8fd8ff33; border-radius:20px; }
+  h1 { font-size:1.6rem; font-weight:600; margin:0 0 8px; }
+  p { color:#a9b4dd; margin:0 0 24px; }
+  input, textarea, button { width:100%; font:inherit; padding:14px 16px; margin-bottom:12px; border-radius:12px; }
+  input, textarea { background:#060814aa; color:#e8ecff; border:1px solid #ffffff26; resize:vertical; }
+  input:focus, textarea:focus, button:focus-visible { outline:2px solid #8fd8ff; }
+  button { margin:0; border:0; background:#8fd8ff; color:#060814; font-weight:600; }
+  button:disabled { opacity:.6; }
+  figure { transform:perspective(700px) rotateY(18deg); }
+  figure:nth-of-type(even) { transform:perspective(700px) rotateY(-18deg); }
+  body { padding-top:0; gap:0; }
+  .babak { min-height:100vh; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .babak h2 { font-size:3rem; margin:0 0 16px; text-shadow:0 0 30px #8fd8ff; }
+  .babak figure, .babak figure:nth-of-type(odd) { width:78%; max-width:340px; margin:0; transform:none; }
+  figcaption { font-size:1.2rem; }
+
+  .music-start { width:auto; min-width:170px; margin-top:12px; padding:12px 20px; border:1px solid #8fd8ff88; border-radius:999px; background:#8fd8ff; color:#060814; font:inherit; font-weight:600; cursor:pointer; box-shadow:0 0 24px #8fd8ff44; }
+  .music-player { position:fixed; right:14px; bottom:14px; z-index:20; width:min(260px, calc(100vw - 28px)); padding:10px; border:1px solid #8fd8ff55; border-radius:16px; background:#090d20ee; box-shadow:0 8px 32px #0008; backdrop-filter:blur(12px); }
+  .music-player p { margin:0 0 8px; font-size:12px; color:#c9d8ff; }
+  .music-player iframe { display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:9px; }
+  .music-player .music-note { margin:7px 0 0; font-size:10px; color:#9ba9d0; }
+  @media (max-width:480px) { .music-player { width:190px; right:10px; bottom:10px; } }
+
+/* ===== HALL OF FAME: 3D HOLOGRAPHIC ROOMS ===== */
+#hallOfFame {
+  position:fixed; inset:0; z-index:100; display:none; overflow:hidden;
+  color:#eaf7ff; background:
+    radial-gradient(ellipse at 50% 35%, #163b68aa 0%, transparent 52%),
+    radial-gradient(ellipse at 15% 85%, #123c58aa 0%, transparent 45%),
+    #030713;
+  opacity:0; transition:opacity .75s ease;
+  font-family:"Space Grotesk",system-ui,sans-serif;
+}
+#hallOfFame.hof-visible { display:block; opacity:1; }
+#hallOfFame::before {
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.32;
+  background-image:linear-gradient(#78dfff12 1px,transparent 1px),linear-gradient(90deg,#78dfff12 1px,transparent 1px);
+  background-size:48px 48px; mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);
+}
+.hof-screen {
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding:clamp(18px,4vw,48px); text-align:center;
+  opacity:0; visibility:hidden; transform:translateY(18px) scale(.985);
+  transition:opacity .55s ease,transform .65s cubic-bezier(.2,.75,.2,1),visibility .55s;
+}
+.hof-screen.active { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.hof-eyebrow { color:#8de8ff; font-size:.72rem; letter-spacing:.28em; text-transform:uppercase; margin:0 0 12px; }
+.hof-title { font-size:clamp(2rem,6vw,4.5rem); line-height:1.05; letter-spacing:.04em; margin:0 0 12px; text-shadow:0 0 30px #42cfff88; }
+.hof-subtitle { color:#a8bfd9; max-width:560px; line-height:1.6; margin:0 auto 30px; font-size:.95rem; }
+.hof-room-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; width:min(760px,100%); }
+.hof-room {
+  min-height:220px; padding:24px 18px; border:1px solid #76dfff66; border-radius:22px;
+  background:linear-gradient(145deg,#163a5b99,#071426cc); color:#effaff; cursor:pointer;
+  box-shadow:inset 0 0 35px #45d8ff12,0 18px 50px #0008; backdrop-filter:blur(14px);
+  transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.hof-room:hover { transform:translateY(-7px); border-color:#a9f1ff; box-shadow:0 0 35px #4bdcff33,0 22px 55px #0009; }
+.hof-room-icon { display:block; font-size:2.8rem; margin-bottom:15px; filter:drop-shadow(0 0 14px #62e4ff); }
+.hof-room strong { display:block; font-size:1.1rem; letter-spacing:.12em; }
+.hof-room small { display:block; color:#a9c5dc; margin-top:9px; line-height:1.5; }
+.hof-back {
+  position:absolute; top:max(18px,env(safe-area-inset-top)); left:18px; z-index:5;
+  width:auto; margin:0; padding:10px 16px; border:1px solid #75dcff88; border-radius:999px;
+  background:#07182ddd; color:#dff8ff; cursor:pointer; backdrop-filter:blur(12px);
+  transition:background .25s ease,transform .25s ease;
+}
+.hof-back:hover { background:#16416a; transform:translateX(-3px); }
+.hof-room-head { margin:0 0 6px; font-size:clamp(1.5rem,4vw,2.5rem); text-shadow:0 0 22px #52dfff88; }
+.hof-room-caption { margin:0 0 24px; color:#9fb8d0; font-size:.9rem; }
+.hof-carousel-wrap { width:min(900px,100%); perspective:1100px; overflow-x:auto; overflow-y:hidden; padding:16px 0 28px; touch-action:pan-y; cursor:grab; scrollbar-width:none; scroll-behavior:smooth; }
+.hof-carousel-wrap::-webkit-scrollbar { display:none; }
+.hof-carousel-wrap.dragging { cursor:grabbing; }
+.hof-track { display:flex; justify-content:flex-start; align-items:center; gap:clamp(12px,2.5vw,24px); width:max-content; padding:0 max(18px,calc((min(900px,100vw) - 205px)/2)); transform-style:preserve-3d; will-change:scroll-position; }
+.hof-card {
+  flex:0 0 clamp(145px,25vw,205px); min-height:210px; padding:18px 14px; border:1px solid #76dfff88;
+  border-radius:18px; color:#effaff; background:linear-gradient(145deg,#163c5dcc,#071426ee);
+  box-shadow:inset 0 0 28px #4ddfff17,0 15px 40px #0008,0 0 22px #40cfff1c;
+  backdrop-filter:blur(12px); cursor:pointer; transform:rotateY(var(--tilt,0deg)) translateZ(var(--depth,0px));
+  transition:transform .35s ease,opacity .35s ease,border-color .35s ease,box-shadow .35s ease;
+  text-align:left;
+}
+.hof-card:hover,.hof-card:focus-visible { border-color:#c5f8ff; box-shadow:0 0 28px #58dcff55,0 18px 42px #0009; transform:translateY(-8px) rotateY(var(--tilt,0deg)); outline:none; }
+.hof-card .hof-card-art { display:grid; place-items:center; height:105px; margin-bottom:14px; border-radius:12px; font-size:2.8rem; background:radial-gradient(circle,#5adfff44,transparent 68%),linear-gradient(135deg,#183e61,#09172d); text-shadow:0 0 22px #6ceaff; }
+.hof-card strong { display:block; font-size:.95rem; line-height:1.3; }
+.hof-card small { display:block; color:#9dbbd2; margin-top:6px; font-size:.76rem; }
+.hof-hint { color:#8daac3; font-size:.78rem; margin:0; }
+.hof-panel {
+  position:relative; width:min(540px,calc(100vw - 34px)); padding:26px;
+  border:1px solid #8be9ff99; border-radius:24px; background:linear-gradient(145deg,#102e4bea,#061426f2);
+  box-shadow:0 0 55px #3ad5ff33,inset 0 0 38px #3ad5ff13; backdrop-filter:blur(20px);
+  animation:hofPanelIn .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes hofPanelIn { from { opacity:0; transform:translateY(22px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+.hof-panel-art { display:grid; place-items:center; width:112px; height:112px; margin:0 auto 18px; border-radius:20px; font-size:3rem; background:radial-gradient(circle,#6ceaff66,transparent 70%),#0a1d35; border:1px solid #8deaff66; box-shadow:0 0 32px #4bdcff33; }
+.hof-panel h3 { margin:0 0 6px; font-size:1.5rem; }
+.hof-panel p { color:#a9c2d8; margin:0 0 18px; }
+.hof-panel-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+.hof-action {
+  width:auto; margin:0; padding:11px 17px; border-radius:999px; cursor:pointer;
+  color:#061322; background:#8deaff; font-weight:600; text-decoration:none; font-size:.88rem;
+}
+.hof-action.secondary { color:#dff8ff; border:1px solid #80dfff66; background:#0a2038; }
+.hof-note { color:#8eaac3!important; font-size:.76rem; line-height:1.5; margin-top:16px!important; }
+@media (max-width:600px) {
+  .hof-room-grid { grid-template-columns:1fr; max-width:390px; }
+  .hof-room { min-height:145px; padding:17px; }
+  .hof-room-icon { font-size:2.1rem; margin-bottom:8px; }
+  .hof-card { flex-basis:145px; min-height:190px; padding:13px; }
+  .hof-card .hof-card-art { height:88px; }
+  .hof-panel { padding:22px 17px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #hallOfFame,.hof-screen,.hof-room,.hof-card,.hof-back { transition:none!important; animation:none!important; }
+}
+
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+</head>
+<body>
+<canvas id="langit" aria-hidden="true"></canvas>
+<header class="babak"><h2>Me through 16 Years</h2><p>Scroll buat mulai perjalanan</p><button class="music-start" id="startJourney" type="button">▶ Start Journey</button></header>
+<section class="babak"><figure><img src="foto1.jpg" alt="Foto 1"><figcaption>Waktu kecil</figcaption></figure></section>
+<section class="babak"><figure><img src="foto2.jpg" alt="Foto 2"><figcaption>Masa TK</figcaption></figure></section>
+<section class="babak"><figure><img src="foto3.jpg" alt="Foto 3"><figcaption>Anak SD</figcaption></figure></section>
+<section class="babak"><figure><img src="foto4.jpg" alt="Foto 4"><figcaption>Masa SMP</figcaption></figure></section>
+<section class="babak"><figure><img src="foto5.jpg" alt="Foto 5"><figcaption>Sekarang, 16!</figcaption></figure></section>
+<main>
+  <h1>Bentar lagi aku ultah!</h1>
+  <p id="info">Tulis doa dan harapan kamu buat aku, ya.</p>
+  <form id="form">
+    <!-- GANTI dengan access key kamu dari web3forms.com -->
+    <input type="hidden" name="access_key" value="c066c095-86e1-4df6-bf23-85dc83dd2e9f">
+    <input type="hidden" name="subject" value="Doa ultah baru">
+    <input name="nama" placeholder="Nama kamu" required>
+    <textarea data-lenis-prevent name="doa" rows="5" placeholder="Doa dan harapan" required></textarea>
+    <button id="tombol">Kirim doa</button>
+  </form>
+</main>
+<script>
+const form = document.getElementById('form');
+const info = document.getElementById('info');
+const tombol = document.getElementById('tombol');
+
+form.onsubmit = async function (e) {
+  e.preventDefault();
+  tombol.disabled = true;
+  tombol.textContent = 'Mengirim...';
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', { method:'POST', body:new FormData(form) });
+    const data = await res.json();
+    if (!data.success) throw new Error();
+    form.remove();
+    info.textContent = 'Doamu terkirim. Makasih banyak! ✨';
+    setTimeout(() => window.openBirthdayHallOfFame?.(), 1100);
+  } catch (err) {
+    info.textContent = 'Gagal terkirim. Cek internet, lalu coba lagi.';
+    tombol.disabled = false;
+    tombol.textContent = 'Kirim doa';
+  }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+  if (window.Lenis) new Lenis({ autoRaf: true, syncTouch: true });
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // Terbang menembus portal saat di-scroll
+  if (window.THREE) {
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('langit'), antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x060814);
+    scene.fog = new THREE.Fog(0x060814, 8, 45);
+    const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 200);
+
+    const titik = [];
+    for (let i = 0; i < 3000; i++) titik.push((Math.random()-.5)*60, (Math.random()-.5)*60, 10 - Math.random()*130);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(titik, 3));
+    scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xcfe6ff, size: .12 })));
+
+    const portal = [];
+    for (let i = 0; i < 12; i++) {
+      const p = new THREE.Mesh(new THREE.TorusGeometry(5, .06, 8, i % 2 ? 6 : 80),
+        new THREE.MeshBasicMaterial({ color: i % 2 ? 0xb9a5ff : 0x8fd8ff }));
+      p.position.z = -i * 9;
+      portal.push(p); scene.add(p);
+    }
+    const planet = new THREE.Mesh(new THREE.IcosahedronGeometry(7, 3),
+      new THREE.MeshBasicMaterial({ color: 0x8fd8ff, wireframe: true, transparent: true, opacity: .35 }));
+    planet.position.z = -125;
+    scene.add(planet);
+
+    function ukuran() {
+      renderer.setSize(innerWidth, innerHeight, false);
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+    }
+    addEventListener('resize', ukuran); ukuran();
+
+    let z = 10;
+    (function gerak() {
+      const maju = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+      z += (10 - maju * 110 - z) * .08;
+      camera.position.z = z;
+      portal.forEach((p, i) => p.rotation.z += i % 2 ? .003 : -.002);
+      planet.rotation.y += .002;
+      renderer.render(scene, camera);
+      requestAnimationFrame(gerak);
+    })();
+  }
+
+  // Foto datang dari kejauhan, lalu lewat
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('section.babak figure').forEach(function (foto) {
+      gsap.timeline({ scrollTrigger: { trigger: foto.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } })
+        .fromTo(foto, { scale: .2, autoAlpha: 0, rotationY: 40 }, { scale: 1, autoAlpha: 1, rotationY: 0 })
+        .to(foto, { scale: 1.6, autoAlpha: 0 }, '+=0.2');
+    });
+  }
+</script>
+
+<div class="music-player" aria-label="Music player">
+  <p>♫ Cornfield Chase — Hans Zimmer</p>
+  <iframe id="musicFrame" title="Cornfield Chase by Hans Zimmer" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p class="music-note">Tekan Start Journey untuk memulai musik. Gunakan kontrol video untuk pause atau lanjut.</p>
+</div>
+<script>
+  // Musik resmi dari kanal WaterTower Music. Mulai setelah pengunjung menekan tombol.
+  const startJourney = document.getElementById('startJourney');
+  const musicFrame = document.getElementById('musicFrame');
+  startJourney.addEventListener('click', function () {
+    if (musicFrame.src === 'about:blank') {
+      const videoId = '7GlsxNI4LVI';
+      musicFrame.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&controls=1&rel=0&loop=1&playlist=' + videoId;
+      startJourney.textContent = '♫ Music started';
+      startJourney.disabled = true;
+    }
+    document.querySelector('section.babak')?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+
+<div id="hallOfFame" aria-label="Hall of Fame">
+  <section class="hof-screen active" id="hofHome">
+    <p class="hof-eyebrow">A part of my universe</p>
+    <h2 class="hof-title">HALL OF FAME</h2>
+    <p class="hof-subtitle">A little collection of things that have been part of my journey. Choose a room and explore.</p>
+    <div class="hof-room-grid">
+      <button class="hof-room" type="button" data-room="music">
+        <span class="hof-room-icon">♫</span><strong>MUSIC ARCHIVE</strong>
+        <small>9 songs · sounds that became memories</small>
+      </button>
+      <button class="hof-room" type="button" data-room="games">
+        <span class="hof-room-icon">◈</span><strong>GAMING ARCHIVE</strong>
+        <small>8 games · worlds worth remembering</small>
+      </button>
+    </div>
+  </section>
+  <section class="hof-screen" id="hofMusic">
+    <button class="hof-back" type="button" data-back="home">← BACK</button>
+    <p class="hof-eyebrow">Room 01 / Sound & memories</p>
+    <h2 class="hof-room-head">MUSIC ARCHIVE</h2>
+    <p class="hof-room-caption">Drag left or right, then select a hologram.</p>
+    <div class="hof-carousel-wrap" data-carousel="music"><div class="hof-track" id="musicTrack"></div></div>
+    <p class="hof-hint">SWIPE / DRAG TO EXPLORE</p>
+  </section>
+  <section class="hof-screen" id="hofGames">
+    <button class="hof-back" type="button" data-back="home">← BACK</button>
+    <p class="hof-eyebrow">Room 02 / Worlds & adventures</p>
+    <h2 class="hof-room-head">GAMING ARCHIVE</h2>
+    <p class="hof-room-caption">Drag left or right, then select a hologram.</p>
+    <div class="hof-carousel-wrap" data-carousel="games"><div class="hof-track" id="gamesTrack"></div></div>
+    <p class="hof-hint">SWIPE / DRAG TO EXPLORE</p>
+  </section>
+  <section class="hof-screen" id="hofDetail">
+    <button class="hof-back" type="button" data-back="room">← BACK</button>
+    <div class="hof-panel" id="hofPanel">
+      <div class="hof-panel-art" id="hofPanelArt">♫</div>
+      <h3 id="hofPanelTitle">Song title</h3>
+      <p id="hofPanelSubtitle">Artist</p>
+      <div class="hof-panel-actions" id="hofPanelActions"></div>
+      <p class="hof-note" id="hofPanelNote"></p>
+    </div>
+  </section>
+</div>
+
+
+<script>
+(() => {
+  const hall = document.getElementById('hallOfFame');
+  if (!hall) return;
+
+  const songs = [
+    { title:'Starboy', artist:'The Weeknd', icon:'✦', query:'The Weeknd Starboy official audio' },
+    { title:'Timeless', artist:'The Weeknd ft. Playboi Carti', icon:'◉', query:'The Weeknd Timeless official audio' },
+    { title:'Separuh Nafas', artist:'Dewa 19', icon:'♫', query:'Dewa 19 Separuh Nafas official audio' },
+    { title:'Kangen', artist:'Dewa 19', icon:'♡', query:'Dewa 19 Kangen official audio' },
+    { title:'Aku Milikmu', artist:'Dewa 19', icon:'✧', query:'Dewa 19 Aku Milikmu official audio' },
+    { title:"Sweet Child O' Mine", artist:"Guns N' Roses", icon:'✺', query:"Guns N Roses Sweet Child O Mine official video" },
+    { title:'Dear God', artist:'Avenged Sevenfold', icon:'✝', query:'Avenged Sevenfold Dear God official audio' },
+    { title:'Berubah', artist:'Tenxi', icon:'◈', query:'Tenxi Berubah official audio' },
+    { title:'Mejikuhibiniu', artist:'Tenxi', icon:'✿', query:'Tenxi Mejikuhibiniu official audio' }
+  ];
+
+  const games = [
+    { title:'Mobile Legends', subtitle:'MOBA', icon:'⚔', note:'A world of teamwork, strategy, and competition.' },
+    { title:'Roblox', subtitle:'Sandbox / User-created worlds', icon:'◇', note:'Endless experiences made by players.' },
+    { title:'Minecraft', subtitle:'Sandbox / Survival', icon:'▦', note:'Build, explore, and create your own world.' },
+    { title:'eFootball', subtitle:'Football simulation', icon:'⚽', note:'The beautiful game, one match at a time.' },
+    { title:'God Hand', subtitle:'Action / Beat ’em up', icon:'拳', note:'A cult-classic action adventure.' },
+    { title:'God of War 2', subtitle:'Action / Adventure', icon:'⚔', note:'A mythological journey full of challenges.' },
+    { title:'The Warriors', subtitle:'Action / Beat ’em up', icon:'◆', note:'A street-gang action game with a memorable story.' },
+    { title:'GTA San Andreas', subtitle:'Open-world / Action', icon:'🚘', note:'Explore a huge open world and its stories.' }
+  ];
+
+  const screens = {
+    home: document.getElementById('hofHome'),
+    music: document.getElementById('hofMusic'),
+    games: document.getElementById('hofGames'),
+    detail: document.getElementById('hofDetail')
+  };
+  let currentRoom = 'home';
+
+  function showScreen(name) {
+    Object.entries(screens).forEach(([key, el]) => {
+      if (el) el.classList.toggle('active', key === name);
+    });
+  }
+
+  function openHall() {
+    hall.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => hall.classList.add('hof-visible'));
+    currentRoom = 'home';
+    showScreen('home');
+  }
+
+  // Dipanggil setelah Web3Forms mengonfirmasi ucapan berhasil dikirim.
+  window.openBirthdayHallOfFame = openHall;
+
+  function makeCard(item, type, index) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'hof-card';
+    card.innerHTML = `<span class="hof-card-art" aria-hidden="true">${item.icon}</span><strong></strong><small></small>`;
+    card.querySelector('strong').textContent = item.title;
+    card.querySelector('small').textContent = type === 'music' ? item.artist : item.subtitle;
+    card.addEventListener('click', () => showDetail(item, type));
+    card.style.setProperty('--tilt', `${index % 2 ? -5 : 5}deg`);
+    return card;
+  }
+
+  songs.forEach((song, i) => document.getElementById('musicTrack').appendChild(makeCard(song, 'music', i)));
+  games.forEach((game, i) => document.getElementById('gamesTrack').appendChild(makeCard(game, 'games', i)));
+
+  function showDetail(item, type) {
+    currentRoom = type;
+    document.getElementById('hofPanelArt').textContent = item.icon;
+    document.getElementById('hofPanelTitle').textContent = item.title;
+    document.getElementById('hofPanelSubtitle').textContent = type === 'music' ? item.artist : item.subtitle;
+    const actions = document.getElementById('hofPanelActions');
+    actions.replaceChildren();
+
+    if (type === 'music') {
+      const link = document.createElement('a');
+      link.className = 'hof-action';
+      link.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(item.query);
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Find audio on YouTube';
+      actions.appendChild(link);
+      document.getElementById('hofPanelNote').textContent =
+        'Pilih audio yang sesuai di YouTube. Pemutaran langsung pada panel hologram akan ditambahkan setelah sumber lagu dan bagian yang dipilih ditentukan.';
+    } else {
+      document.getElementById('hofPanelNote').textContent = item.note;
+    }
+    showScreen('detail');
+  }
+
+  hall.querySelectorAll('[data-room]').forEach(button => {
+    button.addEventListener('click', () => {
+      currentRoom = button.dataset.room;
+      showScreen(currentRoom);
+    });
+  });
+
+  hall.querySelectorAll('[data-back]').forEach(button => {
+    button.addEventListener('click', () => {
+      const destination = button.dataset.back === 'room' ? currentRoom : 'home';
+      showScreen(destination);
+    });
+  });
+
+  // Drag mouse dan swipe sentuh untuk menggeser koleksi hologram.
+  hall.querySelectorAll('.hof-carousel-wrap').forEach(scroller => {
+    let down = false, startX = 0, startScroll = 0;
+    scroller.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      down = true;
+      startX = event.clientX;
+      startScroll = scroller.scrollLeft;
+      scroller.classList.add('dragging');
+    });
+    scroller.addEventListener('pointermove', event => {
+      if (!down) return;
+      scroller.scrollLeft = startScroll - (event.clientX - startX);
+    });
+    const stop = () => {
+      down = false;
+      scroller.classList.remove('dragging');
+    };
+    scroller.addEventListener('pointerup', stop);
+    scroller.addEventListener('pointercancel', stop);
+    scroller.addEventListener('pointerleave', stop);
+  });
+})();
+</script>
+
